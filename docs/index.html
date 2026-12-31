@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; img-src data:">
+<title>SRT clip timing calculator • How to split subtitles at a cut | CueSprig</title>
+<meta name="description" content="Paste a clip range and an SRT cue. Calculate subtitle start and end times after trimming a podcast or video, see clipped words and check boundary cases.">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f4f6f2;color:#122e29;font:1rem/1.56 system-ui,sans-serif;width:min(94%,940px);padding:0 8px 50px}a{color:#13624e;text-underline-offset:4px}header,nav,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:21px 0;border-bottom:1px solid #cddbd4}header b{font-size:1.25rem;letter-spacing:-.04em}header svg{width:36px;height:36px}header a{margin-left:auto}.hero{margin:36px 0 25px}h1,h2,p,pre{margin:0}h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.13;letter-spacing:-.045em;margin:8px 0 12px}h2{font-size:1.25rem;line-height:1.3;letter-spacing:-.025em}p{margin:8px 0 12px}.hero p{max-width:720px;color:#385851}.tag{font:600 .83rem ui-monospace,monospace;letter-spacing:.1em;color:#266350}button,input,textarea{font:inherit;background:white;color:inherit;border:1px solid #bacbc3;border-radius:9px;padding:9px 12px;max-width:100%}button{cursor:pointer;font-size:.93rem;min-height:42px;font-weight:600}button:hover{border-color:#2d7e65}button[aria-pressed=true]{background:#17473c;color:white}label{font-weight:600;display:block;margin-bottom:6px}input,textarea,pre,code{font: .93rem/1.55 Consolas,monospace}input,textarea{width:100%}textarea{resize:vertical;min-height:110px}small{font-size:.87rem;color:#4d655e}section{padding:22px 0}nav{margin-bottom:14px}.panes{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{background:white;padding:22px;border:1px solid #d3dfd7;border-radius:16px;min-width:0}.panel p{font-size:.94rem}.left{display:grid;gap:14px}.dark{background:#153c34;color:white;padding:24px;border-radius:16px;margin-bottom:14px}.dark small{color:#d3e7de}.track{height:26px;position:relative;margin:6px 0 14px;background:#31574e;border-radius:6px;overflow:hidden}.track i{display:block;position:absolute;top:0;bottom:0;border-radius:5px;background:#bbf3ac}#cuebar{background:#fcc38c}#result{margin-top:14px}pre{min-height:112px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7f4;padding:14px;border:1px solid #d6e2dc;border-radius:9px}#note{color:#7d400e}#err{background:#ffe8d1;padding:12px;border-radius:8px;margin-bottom:14px}#err:empty{display:none}#math{color:#306352}.flex{justify-content:space-between}.more{padding:24px 0;border-top:1px solid #cddbd4}footer{margin-top:18px}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4eac8c;outline-offset:2px}@media(max-width:680px){.panes{grid-template-columns:1fr}.hero{margin:24px 0 16px}.panel,.dark{padding:16px}header a{font-size:.9rem}nav{gap:6px}button{padding:8px}.track{height:18px}}
+</style></head><body>
+<header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#183b33"/><path d="M8 12h10M8 18h7M8 24h15M21 13l7-4-2 7-7 3z" stroke="#befcae" fill="#befcae" stroke-linecap="round" stroke-width="3"/></svg><b>CueSprig</b><a href="https://github.com/fengmang06-boop/cuesprig#check-the-sample-in-a-minute">Project documentation</a></header>
+<main><div class="hero"><div class="tag">SUBTITLE EDITING / PRACTICE</div>
+<h1>Where does this subtitle land?</h1><p>Check one SRT cue against a video cut. Change the clip range or paste a cue to see which milliseconds survive and where the words need a second look.</p></div>
+<nav aria-label="Worked examples"><button id="edge">Cut through a line</button><button id="gap">Keep the lead-in</button><button id="end">End on a cut</button></nav>
+<div id="err" role="alert"></div>
+<div class="dark" id="graph"><div class="flex"><b>Original timeline</b><small id="span"></small></div>
+<small>Selected clip</small><div class="track"><i id="clipbar"></i></div><small>Source subtitle</small><div class="track"><i id="cuebar"></i></div>
+<div class="flex"><small id="before"></small><small id="after"></small></div></div>
+<div class="panes"><div class="panel left"><div><label for="range">Clip in and out</label><input id="range" maxlength="80" spellcheck="false"><small>MM:SS or HH:MM:SS.mmm, original timeline</small></div><div><label for="source">One SRT cue</label><textarea id="source" spellcheck="false" rows="4" maxlength="4096"></textarea><small>Calculated in your browser. No uploads or tracking scripts.</small></div></div>
+<div class="panel" aria-live="polite"><div class="flex"><h2>Clip subtitle</h2><button id="copy">Copy SRT</button></div><pre id="result"></pre><p id="note"></p><p id="math"></p></div></div>
+<section><h2>How the timing works</h2>
+<p>Take the later of the subtitle start and the clip start. Take the earlier of their end times. If the two ranges share no time, omit the cue. Otherwise subtract the clip start from both remaining timestamps.</p>
+<p>For a podcast excerpt from 5 to 12 seconds, a line at 4–6 seconds now covers 0–1 second. A line at 6.5–9.3 seconds starts at 1.5 seconds. Keep that silence. A line ending at 5 seconds is already over when the clip begins.</p></section>
+<div class="more"><h2>Before you send captions to a client</h2><p>Check the real video start after trimming. A keyframe can move the cut. Listen to both ends of each clip because the timestamps alone cannot tell which words were spoken. Use this exercise for a continuous excerpt played at its original speed.</p>
+<a href="https://github.com/fengmang06-boop/cuesprig/blob/main/episode.srt">Read the practice SRT</a> · <a href="https://github.com/fengmang06-boop/cuesprig/blob/main/clips.csv">See the three clip ranges</a> · <a href="https://github.com/fengmang06-boop/cuesprig#use-your-own-episode">Batch workflow</a></div></main>
+<footer><small>Made by the CueSprig team. This exercise is free to use. It does not read your video.</small></footer>
+<script>
+// Convert editor briefs to [in, out, optional label] without guessing missing boundaries.
+function cueBrief(s){
+ const lines=s.split('\n').map(l=>l.trim()).filter(Boolean)
+ const clock=String.raw`(?:(?:\d{1,2}:[0-5]\d|\d{1,4}):[0-5]\d)(?:[.,]\d{1,3})?`
+ const pattern=new RegExp('^('+clock+')\\s*(?:-->|->|–|—|→|-|to)\\s*('+clock+')(?:\\s+(.+))?$','i')
+ if(!lines.some(l=>pattern.test(l)))return null
+ if(lines.length>100)throw Error('Use up to 100 time ranges / 时间段不能超过 100 行')
+ return lines.map((l,i)=>{
+  const m=l.match(pattern)
+  if(!m)throw Error('Check range '+(i+1)+' · Use 01:10–01:25 Title on every line. / 请逐行填写起止时间，不要混入 CSV。')
+  const format=t=>{
+   const a=t.split(':')
+   if(a.length===3||Number(a[0])<60)return t
+   const minutes=Number(a[0])
+   if(minutes>=6000)throw Error('Range exceeds 100 hours / 时间超出范围')
+   return Math.floor(minutes/60)+':'+String(minutes%60).padStart(2,'0')+':'+a[1]
+  }
+  return [format(m[1]),format(m[2]),m[3]||'Clip']
+ })
+}
+if(typeof module!=='undefined')module.exports=cueBrief
+const el=id=>document.getElementById(id)
+const examples={edge:'00:00:04,000 --> 00:00:06,000\nWe started with a desk.',gap:'00:00:06,500 --> 00:00:09,300\nMya found a broken radio.',end:'00:00:03,000 --> 00:00:05,000\nListen closely.'}
+const readTime=s=>{const t=s.replace(',','.').split(':').map(Number);return Math.round(t.reverse().reduce((n,v,i)=>n+v*60**i,0)*1000)}
+const stamp=n=>new Date(n).toISOString().slice(11,23).replace('.',',').replace(/^\d\d/,String(Math.floor(n/3600000)).padStart(2,'0'))
+function render(key){
+ for(const id in examples)el(id).setAttribute('aria-pressed',String(key===id))
+ el('copy').disabled=true;el('copy').textContent='Copy SRT';el('graph').hidden=true
+ for(const id of ['err','result','note','math'])el(id).textContent=''
+ try{
+ const r=cueBrief(el('range').value.trim())
+ if(!r||r.length!==1||r[0][2]!=='Clip')throw Error('Enter a range like 00:05 – 00:12.')
+ const [a,b]=r[0].slice(0,2).map(readTime)
+ const m=/^(?:\d+\n)?(\d\d:[0-5]\d:[0-5]\d[.,]\d{3})[ \t]*-->[ \t]*(\d\d:[0-5]\d:[0-5]\d[.,]\d{3})\n([\s\S]+)$/.exec(el('source').value.trim())
+ if(!m||/-->|\n\s*\n/.test(m[3]))throw Error('Paste one SRT time line and the words below it.')
+ const x=readTime(m[1]),y=readTime(m[2])
+ if(a>=b||x>=y)throw Error('End times must come after start times.')
+ const start=Math.max(x,a),end=Math.min(y,b),min=Math.min(x,a),max=Math.max(y,b)
+ for(const [id,l,h] of [['clipbar',a,b],['cuebar',x,y]]){
+ const bar=el(id);bar.style.left=100*(l-min)/(max-min)+'%';bar.style.width=100*(h-l)/(max-min)+'%'
+ }
+ el('span').textContent=stamp(min)+' – '+stamp(max);el('before').textContent='Source cue '+((y-x)/1000)+' s';el('after').textContent='Inside clip '+Math.max(0,end-start)/1000+' s'
+ el('graph').hidden=false
+ if(start>=end){el('result').textContent='No shared time. Omit this cue.';el('note').textContent=y===a||x===b?'The ranges touch at just one instant. There is no duration to display.':'The subtitle is outside this clip.';return}
+ el('result').textContent='1\n'+stamp(start-a)+' --> '+stamp(end-a)+'\n'+m[3]
+ el('note').textContent=x<a||y>b?'Check the words. The cut shortens this line. All text is shown until you edit it.':start-a?'Keep the gap. This line starts after the cut.':'This whole line fits at the beginning of the clip.'
+ el('math').textContent='Start '+start+' − '+a+' = '+(start-a)+' ms. End '+end+' − '+a+' = '+(end-a)+' ms.'
+ el('copy').disabled=false
+ }catch(e){el('err').textContent=e.message}
+}
+for(const key in examples)el(key).onclick=()=>{el('range').value='00:05 – 00:12';el('source').value='1\n'+examples[key];render(key)}
+el('source').oninput=el('range').oninput=()=>render()
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('result').textContent+'\n');el('copy').textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(el('result'));const s=getSelection();s.removeAllRanges();s.addRange(r);el('copy').textContent='Press Ctrl/Cmd+C'}}
+el('edge').click()
+</script></body></html>
