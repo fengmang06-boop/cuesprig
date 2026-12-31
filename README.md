@@ -1,10 +1,22 @@
-# CueSprig • Split one master SRT into separate clip subtitles
+# CueSprig • Split one podcast SRT into separate subtitle files
 
-Turn an approved podcast transcript and a list of highlight timestamps into one **zero-based SRT per clip**. Correct a guest name across the outputs and check the captions that cross a cut. Overlapping selections are welcome. Your video and subtitles stay on your computer.
+A client sends six timestamps for shorts. You already have the full episode SRT. Paste the ranges and get **one SRT per clip** with the original pauses intact. Correct a guest name across the outputs and check the captions that cross a cut. Overlapping selections are welcome. Your video and subtitles stay on your computer.
 
-**[Download CueSprig 1.0 for desktop](https://github.com/fengmang06-boop/cuesprig/raw/refs/heads/main/CueSprig-1.0.zip)** · [Example results](sample-result.zip) · [中文说明](#中文)
+**[Download CueSprig 1.1 for desktop](https://github.com/fengmang06-boop/cuesprig/releases/download/v1.1.0/CueSprig-1.1.zip)** · [Try one subtitle in the timing calculator](https://fengmang06-boop.github.io/cuesprig/) · [Example results](sample-result.zip) · [中文说明](#中文)
 
 Unzip and open `CueSprig.html` in desktop Chrome or Edge. No installation or account. Personal projects and evaluation are free, with all features. Use files you have permission to edit.
+
+## Paste your editor's time ranges
+
+Open **Try a client brief** to practice with this [three-clip list](client-brief.txt).
+
+```text
+00:05 – 00:12 The radio
+00:12 to 00:20 First sound
+00:06.500 → 00:09.300 Teaser
+```
+
+One line per continuous clip. Use minutes and seconds or hours, minutes and seconds. Keep the same list format throughout. You can also copy two or three columns directly from a spreadsheet. The last excerpt reuses a sentence from the first. This is why the same name can appear three times in the output when it only appears twice in the episode.
 
 ## Check the sample in a minute
 
@@ -44,6 +56,8 @@ Published by the seller, MENSSKULL. For support, duplicate payments, refunds or 
 
 ## 中文
 
-下载上方 ZIP，解压后用电脑 Chrome 或 Edge 打开 CueSprig.html，点右上角“中文”。点击清空后导入整期字幕与时间段表。每行一条连续短片，时间用原片秒数。修正嘉宾姓名，复核跨切点、重叠与短于半秒的字幕，再导出独立 SRT。刷新会清空编辑结果，请保存输出。工具不读视频，不会自动断词、转录、翻译或剪片。使用前请按实际成片检查切点。
+[无需下载，先试单条字幕的切点计算](https://fengmang06-boop.github.io/cuesprig/)。下载上方 ZIP，解压后用电脑 Chrome 或 Edge 打开 CueSprig.html，点右上角“中文”。点击清空后导入整期字幕与时间段表。可直接粘贴客户发来的时间单，例如 01:04–01:19 开场，也可以复制表格。每行一条连续短片，用原片时间。修正嘉宾姓名，复核跨切点、重叠与短于半秒的字幕，再导出独立 SRT。刷新会清空编辑结果，请保存输出。工具不读视频，不会自动断词、转录、翻译或剪片。使用前请按实际成片检查切点。
 
 个人项目与评估免费，收费接单及企业用途每位编辑一次性 7 美元。下载相同，付款凭证即为授权依据，详细规则见上文。
+
+[Previous version for v1 users](https://github.com/fengmang06-boop/cuesprig/releases/tag/v1.0.0) · [Report a reproducible issue with fictional captions only](https://github.com/fengmang06-boop/cuesprig/issues)
