@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; img-src data:">
+<title>Check guest names before replacing them in subtitles | CueSprig</title>
+<meta name="description" content="Preview whole-name and partial matches in podcast transcripts and subtitles. Practice with accented names, Chinese text and similar spellings.">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f4f6f2;color:#122e29;font:1rem/1.56 system-ui,sans-serif;width:min(94%,940px);padding:0 8px 50px}a{color:#13624e;text-underline-offset:4px}header,nav,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:21px 0;border-bottom:1px solid #cddbd4}header b{font-size:1.25rem;letter-spacing:-.04em}header svg{width:36px;height:36px}header a{margin-left:auto}.hero{margin:36px 0 25px}h1,h2,p,pre{margin:0}h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.13;letter-spacing:-.045em;margin:8px 0 12px}h2{font-size:1.25rem;line-height:1.3;letter-spacing:-.025em}p{margin:8px 0 12px}.hero p{max-width:720px;color:#385851}.tag{font:600 .83rem ui-monospace,monospace;letter-spacing:.1em;color:#266350}button,input,textarea{font:inherit;background:white;color:inherit;border:1px solid #bacbc3;border-radius:9px;padding:9px 12px;max-width:100%}button{cursor:pointer;font-size:.93rem;min-height:42px;font-weight:600}button:hover{border-color:#2d7e65}button[aria-pressed=true]{background:#17473c;color:white}label{font-weight:600;display:block;margin-bottom:6px}input,textarea,pre,code{font: .93rem/1.55 Consolas,monospace}input,textarea{width:100%}textarea{resize:vertical;min-height:110px}small{font-size:.87rem;color:#4d655e}section{padding:22px 0}nav{margin-bottom:14px}.panes{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{background:white;padding:22px;border:1px solid #d3dfd7;border-radius:16px;min-width:0}.panel p{font-size:.94rem}.left{display:grid;gap:14px}.dark{background:#153c34;color:white;padding:24px;border-radius:16px;margin-bottom:14px}.dark small{color:#d3e7de}.track{height:26px;position:relative;margin:6px 0 14px;background:#31574e;border-radius:6px;overflow:hidden}.track i{display:block;position:absolute;top:0;bottom:0;border-radius:5px;background:#bbf3ac}#cuebar{background:#fcc38c}#result{margin-top:14px}pre{min-height:112px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7f4;padding:14px;border:1px solid #d6e2dc;border-radius:9px}#note{color:#7d400e}#err{background:#ffe8d1;padding:12px;border-radius:8px;margin-bottom:14px}#err:empty{display:none}#math{color:#306352}.flex{justify-content:space-between}.more{padding:24px 0;border-top:1px solid #cddbd4}footer{margin-top:18px}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4eac8c;outline-offset:2px}@media(max-width:680px){.panes{grid-template-columns:1fr}.hero{margin:24px 0 16px}.panel,.dark{padding:16px}header a{font-size:.9rem}nav{gap:6px}button{padding:8px}.track{height:18px}}
+mark.whole{background:#befcae}mark.extra{background:#ffcc91}.panel input, .panel pre{margin-bottom:14px}.panel pre{margin-top:6px}.dark h2{margin:0 0 5px}mark{font-weight:700}</style></head><body>
+<header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#183b33"/><path d="M8 12h10M8 18h7M8 24h15M21 13l7-4-2 7-7 3z" stroke="#befcae" fill="#befcae" stroke-linecap="round" stroke-width="3"/></svg><b>CueSprig</b><a href="https://github.com/fengmang06-boop/cuesprig#check-the-sample-in-a-minute">Project documentation</a></header>
+<main><div class="hero"><div class="tag">CAPTION PROOFREADING / PRACTICE</div><h1>Will “Ann” also change “Anna”?</h1>
+<p>Try a guest name against a few lines from your transcript. See exactly which words would change before you replace a name across a podcast or a set of clips.</p></div>
+<nav aria-label="Practice examples"><button id="western">Ann and Anna</button><button id="asian">Chinese names</button><button id="mixed">Names with accents</button></nav>
+<div class="panes"><section class="panel"><label for="find">Original spelling</label><input id="find" maxlength="80" autocomplete="off">
+<label for="correct">New spelling</label><input id="correct" maxlength="80" autocomplete="off">
+<label for="lines">Transcript excerpt</label><textarea id="lines" maxlength="12000" rows="7" spellcheck="false"></textarea>
+<small>Plain text, up to 12,000 characters. Processing happens here in your browser. Nothing you type is sent to the site.</small></section>
+<section class="panel"><div id="err" role="alert"></div>
+<div class="dark" aria-live="polite"><h2 id="score"></h2><small id="explain"></small></div>
+<h2>Whole names</h2><pre id="safe"></pre><h2>Every occurrence</h2><pre id="all"></pre><small>Green indicates a whole name. Orange shows extra replacements inside other words.</small></section></div>
+<section><h2>What counts as a whole name?</h2>
+<p>Here, letters, combining marks, digits and underscores on either side prevent a match. Spaces, hyphens and apostrophes act as boundaries. Matching is case sensitive. “Ann” in “Ann-Marie” will change, while “JoAnn” stays intact. Always check compound names.</p>
+<p>For continuous Chinese or Japanese text, the whole-name rule can skip valid matches. Compare both previews and read each line before using the result. This exercise checks spelling patterns only. It cannot identify a speaker or confirm the correct name.</p></section>
+<div class="more"><a href="../">Check a subtitle against a video cut</a> · <a href="https://github.com/fengmang06-boop/cuesprig#check-the-sample-in-a-minute">Practice with three overlapping clips</a></div>
+</main><footer><small>A free exercise from CueSprig. The page uses no third-party scripts.</small></footer>
+<script>
+const $=id=>document.getElementById(id)
+function isNameBoundary(text,index,length){
+ const word=/[\p{L}\p{M}\p{N}_]/u
+  const before=text.slice(Math.max(0,index-2),index),after=text.slice(index+length,index+length+2)
+  return !word.test(Array.from(before).at(-1)||'')&&!word.test(Array.from(after)[0]||'')
+ }
+
+const examples={western:['Ann','Anne','Ann joined us in May.\nAnna brought the tape.\nJoAnn called Ann’s studio.\nThe folder was called Ann2.'],asian:['李','黎','李今天来了。\n嘉宾 李，欢迎回来。\n小李也在场。'],mixed:['Zoë','Zoé','Zoë met Zoëlle.\nOur guest was Zoë.\nZOË signed the book.']}
+function render(key){
+ for(const k of Object.keys(examples))$(k).setAttribute('aria-pressed',String(key===k))
+ for(const k of ['score','explain','err','safe','all'])$(k).replaceChildren()
+ const find=$('find').value,to=$('correct').value,source=$('lines').value
+ if(!find.trim()||!to.trim()||find===to||!source.trim()){$('err').textContent='Enter two different spellings and an excerpt.';return}
+ const parts=source.split(find)
+ if(parts.length>501){$('err').textContent='More than 500 matches. Try a shorter excerpt.';return}
+ let cursor=0,n=0
+ for(const [idx,part] of parts.entries()){
+ for(const k of ['safe','all'])$(k).append(document.createTextNode(part))
+ cursor+=part.length
+ if(idx===parts.length-1)break
+ const whole=isNameBoundary(source,cursor,find.length)
+ if(whole)n++
+ for(const k of ['safe','all']){
+ if(!whole&&k==='safe'){$(k).append(document.createTextNode(find));continue}
+ const mark=document.createElement('mark');mark.textContent=to;mark.className=whole?'whole':'extra';$(k).append(mark)
+ }
+ cursor+=find.length
+ }
+ $('score').textContent=n+' whole · '+(parts.length-1-n)+' inside words'
+ $('explain').textContent=parts.length===1?'No matching text. Check capitalization.':'Read both previews before changing your master subtitles.'
+}
+for(const k of Object.keys(examples))$(k).onclick=()=>{[$('find').value,$('correct').value,$('lines').value]=examples[k];render(k)}
+for(const k of ['find','correct','lines'])$(k).oninput=()=>render()
+$('western').click()
+</script></body></html>
