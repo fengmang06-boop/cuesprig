@@ -1,10 +1,23 @@
 # CueSprig • Split one podcast SRT into separate subtitle files
 
-A client sends six timestamps for shorts. You already have the full episode SRT. Paste the ranges and get **one SRT per clip** with the original pauses intact. Correct a guest name across the outputs and check the captions that cross a cut. Overlapping selections are welcome. Your video and subtitles stay on your computer.
+Turn a corrected podcast SRT and a producer’s timestamps into **one subtitle file per clip**. Each clip keeps its original pauses. You can reuse a quote in overlapping clips and correct a guest’s name across all of them.
 
-**[Download CueSprig 1.2 for desktop](https://github.com/fengmang06-boop/cuesprig/releases/download/v1.2.0/CueSprig-1.2.zip)** · [Try one subtitle in the timing calculator](https://fengmang06-boop.github.io/cuesprig/) · [Try guest name correction](https://fengmang06-boop.github.io/cuesprig/name-check/) · [Client example](client-example.zip) · [中文说明](#中文)
+**[Download CueSprig 1.2 for free evaluation (desktop ZIP)](https://github.com/fengmang06-boop/cuesprig/releases/download/v1.2.0/CueSprig-1.2.zip)** · **[Download the three finished SRTs (example ZIP)](https://raw.githubusercontent.com/fengmang06-boop/cuesprig/dff772a7026357490c3fd149c0b83fb3f94dc717/client-example.zip)** · [中文说明](#中文)
 
-Unzip and open `CueSprig.html` in desktop Chrome or Edge. No installation or account. Personal projects and evaluation are free, with all features. Use files you have permission to edit.
+Unzip the app and open `CueSprig.html` in desktop Chrome or Edge. Personal projects and evaluation are free. Client or business use costs [US$7 once per editor](#business-use) for v1. Everyone gets the same offline app. No account or upload required. Use files you have permission to edit.
+
+## One guest quote in two clips
+
+In the sample interview, the guest says “Maya found a broken radio.” The line runs from 6.500 to 9.300 seconds in the episode. After correcting the spelling from Mya to Maya, compare the same line in the two exported files.
+
+| Clip | Cut starts at | File | Subtitle appears at |
+|---|---:|---|---|
+| The radio | 5.000 s | `clip-001.srt` | 1.500–4.300 s |
+| Teaser | 6.500 s | `clip-003.srt` | 0.000–2.800 s |
+
+The quote starts immediately in the teaser. In the longer clip, keep the 1.5 seconds before it so the subtitle stays in sync.
+
+[Check a cut in your browser](https://fengmang06-boop.github.io/cuesprig/) · [Preview name corrections](https://fengmang06-boop.github.io/cuesprig/name-check/)
 
 ## Paste your editor's time ranges
 
@@ -24,7 +37,7 @@ One line per continuous clip. Use minutes and seconds or hours, minutes and seco
 
 1. In **The radio**, edit the first line to `a desk.` for this exercise and check **Checked**.
 2. Expand **Correct a name**. Replace `Mya` with `Maya`. Expect three output occurrences from two source cues, because Teaser reuses a line. Review the preview before applying a replacement. By default **Whole names only** skips Ann inside Anna. Matches are case sensitive. Check hyphenated names and uncheck the box for partial matches or text without spaces. **Undo last replacement** is available until your next edit.
-3. Choose **Client ZIP · SRT only** and compare with the [three numbered SRTs](client-example.zip). Internal clip labels and the review log stay out. Read the subtitles before sending. The tool does not redact words in captions. For your records, **Private ZIP** includes [labeled files and a review log](sample-result.zip) with original timing. Keep it private.
+3. Choose **Client ZIP · SRT only** and compare with the [three numbered SRTs](https://raw.githubusercontent.com/fengmang06-boop/cuesprig/dff772a7026357490c3fd149c0b83fb3f94dc717/client-example.zip). Internal clip labels and the review log stay out. Read the subtitles before sending. The tool does not redact words in captions. For your records, **Private ZIP** includes [labeled files and a review log](sample-result.zip) with original timing. Keep it private.
 
 | Clip | Source seconds | Output cues | First cue starts | Last cue ends |
 |---|---|---:|---:|---:|
@@ -56,7 +69,7 @@ Published by the seller, MENSSKULL. For support, duplicate payments, refunds or 
 
 ## 中文
 
-[无需下载，先试单条字幕的切点计算](https://fengmang06-boop.github.io/cuesprig/)。下载上方 ZIP，解压后用电脑 Chrome 或 Edge 打开 CueSprig.html，点右上角“中文”。点击清空后导入整期字幕与时间段表。可直接粘贴客户发来的时间单，例如 01:04–01:19 开场，也可以复制表格。每行一条连续短片，用原片时间。[先试姓名替换](https://fengmang06-boop.github.io/cuesprig/name-check/)，连续中文可取消勾选“仅匹配独立人名”，核对预览，批改后可在下次编辑前撤销。复核跨切点、重叠与短于半秒的字幕，再导出独立 SRT。客户包仅有编号字幕，不含片名和日志。字幕正文不会自动脱敏。内部包保留片名与原时间信息，请勿直接发给客户。刷新会清空编辑结果，请保存输出。工具不读视频，不会自动断词、转录、翻译或剪片。使用前请按实际成片检查切点。
+[无需下载，先试单条字幕的切点计算](https://fengmang06-boop.github.io/cuesprig/)。[免费下载桌面版试用](https://github.com/fengmang06-boop/cuesprig/releases/download/v1.2.0/CueSprig-1.2.zip) · [下载三份成品字幕示例](https://raw.githubusercontent.com/fengmang06-boop/cuesprig/dff772a7026357490c3fd149c0b83fb3f94dc717/client-example.zip)。示例中的同一句话在第一段从 1.5 秒开始，在第三段从 0 秒开始。解压桌面版后用电脑 Chrome 或 Edge 打开 CueSprig.html，点右上角“中文”。点击清空后导入整期字幕与时间段表。可直接粘贴客户发来的时间单，例如 01:04–01:19 开场，也可以复制表格。每行一条连续短片，用原片时间。[先试姓名替换](https://fengmang06-boop.github.io/cuesprig/name-check/)，连续中文可取消勾选“仅匹配独立人名”，核对预览，批改后可在下次编辑前撤销。复核跨切点、重叠与短于半秒的字幕，再导出独立 SRT。客户包仅有编号字幕，不含片名和日志。字幕正文不会自动脱敏。内部包保留片名与原时间信息，请勿直接发给客户。刷新会清空编辑结果，请保存输出。工具不读视频，不会自动断词、转录、翻译或剪片。使用前请按实际成片检查切点。
 
 个人项目与评估免费，收费接单及企业用途每位编辑一次性 7 美元。下载相同，付款凭证即为授权依据，详细规则见上文。
 
